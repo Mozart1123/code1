@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyRoute — Travel Management System</title>
+  <meta name="description" content="SkyRoute, un Travel Management System tout-en-un pour planifier, réserver et gérer vos voyages en toute simplicité." />
+  <meta property="og:title" content="SkyRoute — Travel Management System" />
+  <meta property="og:description" content="Planifiez, réservez et gérez vos voyages avec fluidité." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://picsum.photos/1200/630?random=2" />
+  <meta name="theme-color" content="#0EA5E9" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    /* Scroll Reveal base classes */
+    .sr-hidden { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .sr-show { opacity: 1; transform: translateY(0); }
+
+    /* Lightbox disable scroll when open */
+    .no-scroll { overflow: hidden; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!-- ============ HEADER / NAVBAR ============ -->
+  <!-- ============ HEADER / NAVBAR ============ -->
+<header class="fixed inset-x-0 top-0 z-40 bg-gradient-to-r from-sky-50 via-white to-sky-100 backdrop-blur border-b border-slate-200">
+  <div class="container mx-auto px-6">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2 group" aria-label="SkyRoute Home">
+        <div class="w-8 h-8 rounded-xl bg-sky-500 flex items-center justify-center text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2 .01 7z"></path>
+          </svg>
+        </div>
+        <span class="font-bold text-lg tracking-tight text-slate-900 group-hover:text-sky-600 transition">SkyRoute</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-[15px] font-medium text-slate-800">
+        <a href="#home" class="hover:text-sky-600">Accueil</a>
+        <a href="#about" class="hover:text-sky-600">À propos</a>
+        <a href="#services" class="hover:text-sky-600">Services</a>
+        <a href="#achievement" class="hover:text-sky-600">Réalisations</a>
+        <a href="#gallery" class="hover:text-sky-600">Galerie</a>
+        <a href="#tours" class="hover:text-sky-600">Circuits</a>
+        <a href="#search" class="hover:text-sky-600">Recherche</a>
+        <a href="#contact" class="hover:text-sky-600">Contact</a>
+      </nav>
+
+      <!-- Auth Buttons -->
+      <div class="hidden lg:flex items-center gap-4">
+        <button id="openLogin" class="text-slate-700 hover:text-sky-600 font-medium">Connexion</button>
+        <button id="openSignUp" class="px-4 py-1.5 rounded-full bg-sky-500 text-white font-semibold hover:bg-sky-600 shadow-md transition">Inscription</button>
+      </div>
+
+      <!-- Mobile Burger -->
+      <button id="openDrawer" class="lg:hidden p-2 rounded-lg border border-slate-300" aria-label="Open menu">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="drawer" class="fixed inset-0 z-50 hidden">
+    <div id="drawerOverlay" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute right-0 top-0 h-full w-80 max-w-[85%] bg-white shadow-2xl p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-sky-500 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2 .01 7z"></path></svg>
+          </div>
+          <span class="font-semibold text-lg">SkyRoute</span>
+        </div>
+        <button id="closeDrawer" class="p-2 rounded-lg border border-slate-300" aria-label="Close menu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex flex-col text-base gap-3 mt-4">
+        <a href="#home" class="hover:text-sky-600">Accueil</a>
+        <a href="#about" class="hover:text-sky-600">À propos</a>
+        <a href="#services" class="hover:text-sky-600">Services</a>
+        <a href="#achievement" class="hover:text-sky-600">Réalisations</a>
+        <a href="#gallery" class="hover:text-sky-600">Galerie</a>
+        <a href="#tours" class="hover:text-sky-600">Circuits</a>
+        <a href="#search" class="hover:text-sky-600">Recherche</a>
+        <a href="#contact" class="hover:text-sky-600">Contact</a>
+        <div class="pt-4 flex gap-3">
+          <button id="openLogin2" class="px-3 py-1.5 rounded-full border border-slate-300 hover:border-sky-500">Connexion</button>
+          <button id="openSignUp2" class="px-3 py-1.5 rounded-full bg-sky-500 text-white hover:bg-sky-600">Inscription</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+  <!-- Spacer for fixed header -->
+  <div class="h-16"></div>
+
+  <!-- ============ HOME / HERO ============ -->
+  
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+  <!-- Parallax Background -->
+  <div id="heroParallax" class="absolute inset-0 z-0">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-secondary/10"></div>
+    <img
+      src="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1920&q=80"
+      alt="Travel destination"
+      class="w-full h-full object-cover opacity-20"
+    />
+  </div>
+
+  <!-- Content -->
+  <div class="container mx-auto px-4 relative z-10 pt-20">
+    <div class="max-w-4xl mx-auto text-center space-y-8 animate-fade-in-up">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
+        <!-- MapPin SVG -->
+        <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+        </svg>
+        <span class="text-sm font-medium text-primary">Votre partenaire voyage de confiance</span>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-bold text-foreground leading-tight">
+        Planifiez votre voyage parfait avec
+        <span class="text-primary"> SkyRoute</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">
+        Système de gestion de voyages tout-en-un pour transformer vos rêves d'aventure en réalité. Réservez, gérez et explorez en toute simplicité.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+        <button type="button"
+                class="text-lg px-8 py-6 rounded-full bg-sky-500 text-white hover:bg-sky-600 shadow-md"
+                onclick="document.querySelector('#tours').scrollIntoView({behavior:'smooth'})">
+          Réserver un circuit
+          <!-- ArrowRight SVG -->
+          <svg class="ml-2 w-5 h-5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <button type="button"
+                class="text-lg px-8 py-6 rounded-full border border-sky-300 text-slate-800 bg-white hover:bg-sky-50"
+                onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">
+          Découvrir nos services
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 max-w-3xl mx-auto">
+        <div class="p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border">
+          <div class="text-3xl font-bold text-primary">500+</div>
+          <div class="text-sm text-muted-foreground mt-1">Destinations</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border">
+          <div class="text-3xl font-bold text-primary">10k+</div>
+          <div class="text-sm text-muted-foreground mt-1">Clients satisfaits</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border">
+          <div class="text-3xl font-bold text-primary">50+</div>
+          <div class="text-sm text-muted-foreground mt-1">Partenaires</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border">
+          <div class="text-3xl font-bold text-primary">24/7</div>
+          <div class="text-sm text-muted-foreground mt-1">Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative Elements -->
+  <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10"></div>
+</section>
+
+  <!-- ============ ABOUT US ============ -->
+ <section id="about" class="scroll-mt-24 py-20 bg-slate-50">
+  <div class="container mx-auto px-4">
+    <div class="rounded-[28px] bg-white shadow-[0_20px_80px_rgba(2,6,23,.08)] p-6 md:p-10">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- Image -->
+        <div class="relative">
+          <!-- ombre douce décalée -->
+          <div class="absolute -bottom-6 -right-6 w-[88%] h-[88%] rounded-3xl bg-sky-100/40 blur-md"></div>
+          <img
+            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80"
+            alt="Road trip dans l'Ouest américain"
+            class="relative rounded-3xl shadow-2xl w-full h-[420px] md:h-[500px] object-cover"
+          />
+        </div>
+
+        <!-- Content -->
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-sky-100 text-sky-700 rounded-full ring-1 ring-sky-200">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            <span class="text-sm font-semibold">À propos de nous</span>
+          </div>
+
+          <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+            Votre partenaire voyage de confiance
+          </h2>
+
+          <p class="text-lg text-slate-600 leading-relaxed">
+            SkyRoute révolutionne la façon dont vous planifiez et gérez vos voyages. Notre
+            plateforme tout-en-un combine technologie de pointe et expertise humaine pour créer
+            des expériences de voyage inoubliables.
+          </p>
+
+          <div class="space-y-5 pt-2">
+            <!-- Mission -->
+            <div class="flex gap-4 items-start">
+              <div class="shrink-0 p-3 rounded-xl bg-sky-100 text-sky-600 ring-1 ring-sky-200">
+                <!-- target/bullseye icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3Zm0 4a5 5 0 1 0 5 5h-2a3 3 0 1 1-3-3V7Zm1-4h-2v6h2V3Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Notre Mission</h3>
+                <p class="text-slate-600">Simplifier la gestion de voyages pour tous</p>
+              </div>
+            </div>
+
+            <!-- Vision -->
+            <div class="flex gap-4 items-start">
+              <div class="shrink-0 p-3 rounded-xl bg-sky-100 text-sky-600 ring-1 ring-sky-200">
+                <!-- heart icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.001 21s-6.716-4.548-9.173-7.005A5.998 5.998 0 1 1 12 5.829a5.998 5.998 0 1 1 9.172 8.166C18.718 16.45 12 21 12 21z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Notre Vision</h3>
+                <p class="text-slate-600">Rendre le voyage accessible et agréable pour chacun</p>
+              </div>
+            </div>
+
+            <!-- Engagement -->
+            <div class="flex gap-4 items-start">
+              <div class="shrink-0 p-3 rounded-xl bg-sky-100 text-sky-600 ring-1 ring-sky-200">
+                <!-- globe icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm-1 2.07V6H8.5a8.03 8.03 0 0 1 2.5-1.93ZM7 7.5h4v3H6.17A8.04 8.04 0 0 1 7 7.5ZM6.06 12c0-.17.01-.34.02-.5H11v3H7.5a6.5 6.5 0 0 1-1.44-2.5ZM11 18v1.93A8.03 8.03 0 0 1 8.5 18H11Zm2 1.93V18h2.5A8.03 8.03 0 0 1 13 19.93ZM16.5 14H13v-3h4.82c.11.82.11 1.68 0 2.5H16.5ZM13 10.5v-3h4c.33.78.55 1.62.66 2.5H13ZM15.5 6H13V4.07c1.02.27 1.95.74 2.78 1.39l-.28-.46ZM6.3 16.1A8 8 0 0 1 5.2 13H11v3H7.7c-.49 0-.96-.12-1.4-.35Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Notre Engagement</h3>
+                <p class="text-slate-600">Service client exceptionnel et innovation continue</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#services" class="inline-flex mt-4 px-6 py-3 rounded-xl bg-sky-500 text-white hover:bg-sky-600 shadow-md">
+            En savoir plus
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ============ SERVICES ============ -->
+<section id="services" class="scroll-mt-24 py-20 bg-slate-50">
+  <div class="container mx-auto px-4">
+    <!-- Heading -->
+    <div class="text-center max-w-3xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900">
+        Tout ce dont vous avez besoin<br class="hidden md:block"> pour voyager
+      </h2>
+      <p class="mt-3 text-slate-600">
+        Une suite complète d’outils pour gérer tous les aspects de vos voyages professionnels ou personnels
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <!-- Card -->
+      <article class="rounded-3xl bg-white/90 border border-slate-200 shadow-[0_6px_30px_rgba(2,6,23,.06)] p-7 flex gap-5">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- map pin -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <path d="M12 22s7-5.09 7-12a7 7 0 1 0-14 0c0 6.91 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="10" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <div>
+          <h3 class="text-lg font-semibold text-slate-900">Planification de Circuits</h3>
+          <p class="mt-1 text-slate-600">Créez des itinéraires personnalisés avec nos outils intelligents et recommandations expertes.</p>
+        </div>
+      </article>
+
+      <article class="rounded-3xl bg-white/90 border border-slate-200 shadow-[0_6px_30px_rgba(2,6,23,.06)] p-7 flex gap-5">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- calendar -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M3 9h18" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h3 class="text-lg font-semibold text-slate-900">Gestion d'Itinéraires</h3>
+          <p class="mt-1 text-slate-600">Organisez chaque détail de votre voyage dans une interface intuitive et collaborative.</p>
+        </div>
+      </article>
+
+      <article class="rounded-3xl bg-white/90 border border-slate-200 shadow-[0_6px_30px_rgba(2,6,23,.06)] p-7 flex gap-5">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- credit card -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="5" width="19" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M2.5 9h19" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="6.5" y="13" width="5" height="2.5" rx="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <div>
+          <h3 class="text-lg font-semibold text-slate-900">Réservations & Paiements</h3>
+          <p class="mt-1 text-slate-600">Système de réservation sécurisé avec options de paiement flexibles et confirmation instantanée.</p>
+        </div>
+      </article>
+
+      <article class="rounded-3xl bg-white/90 border border-slate-200 shadow-[0_6px_30px_rgba(2,6,23,.06)] p-7 flex gap-5">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- shield -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9.5 12.5l2 2 3.5-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <h3 class="text-lg font-semibold text-slate-900">Assurance & Support</h3>
+          <p class="mt-1 text-slate-600">Protection voyage complète et assistance 24/7 pour voyager l’esprit tranquille.</p>
+        </div>
+      </article>
+
+      <article class="rounded-3xl bg-white/90 border border-slate-200 shadow-[0_6px_30px_rgba(2,6,23,.06)] p-7 flex gap-5">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- chart -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 16V12M12 16v-6M16 16v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h3 class="text-lg font-semibold text-slate-900">Analytics & Rapports</h3>
+          <p class="mt-1 text-slate-600">Tableaux de bord détaillés pour suivre vos dépenses et optimiser vos futurs voyages.</p>
+        </div>
+      </article>
+
+      <article class="rounded-3xl bg-white/90 border border-slate-200 shadow-[0_6px_30px_rgba(2,6,23,.06)] p-7 flex gap-5">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- bolt / integrations -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <h3 class="text-lg font-semibold text-slate-900">Intégrations API</h3>
+          <p class="mt-1 text-slate-600">Connexion transparente avec les meilleurs fournisseurs de services de voyage mondiaux.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- ============ ACHIEVEMENT ============ -->
+  <section id="achievement" class="scroll-mt-24 py-20 bg-sky-50/60">
+  <div class="container mx-auto px-4">
+    <!-- Pill -->
+    <div class="flex justify-center">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-100 text-sky-700 ring-1 ring-sky-200 text-sm font-semibold">
+        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+        Nos Réalisations
+      </span>
+    </div>
+
+    <!-- Heading -->
+    <h2 class="mt-4 text-center text-4xl md:text-5xl font-extrabold text-slate-900">
+      Des chiffres qui parlent d'eux-mêmes
+    </h2>
+
+    <!-- Cards -->
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Circuits gérés -->
+      <article class="rounded-[22px] bg-white border border-slate-200 shadow-[0_8px_40px_rgba(2,6,23,.06)] px-8 py-10 text-center">
+        <div class="mx-auto mb-5 inline-flex w-16 h-16 items-center justify-center rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- map pin -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <path d="M12 22s7-5.09 7-12a7 7 0 1 0-14 0c0 6.91 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="10" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <p class="text-4xl md:text-[44px] font-extrabold text-sky-500">
+          <span class="counter" data-target="5000">0</span>+
+        </p>
+        <p class="mt-2 text-slate-600">Circuits Gérés</p>
+      </article>
+
+      <!-- Clients satisfaits -->
+      <article class="rounded-[22px] bg-white border border-slate-200 shadow-[0_8px_40px_rgba(2,6,23,.06)] px-8 py-10 text-center">
+        <div class="mx-auto mb-5 inline-flex w-16 h-16 items-center justify-center rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- users -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <path d="M16 14a4 4 0 10-8 0m12 6v-1a5 5 0 00-5-5H9a5 5 0 00-5 5v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="7" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <p class="text-4xl md:text-[44px] font-extrabold text-sky-500">
+          <span class="counter" data-target="10000">0</span>+
+        </p>
+        <p class="mt-2 text-slate-600">Clients Satisfaits</p>
+      </article>
+
+      <!-- Partenaires -->
+      <article class="rounded-[22px] bg-white border border-slate-200 shadow-[0_8px_40px_rgba(2,6,23,.06)] px-8 py-10 text-center">
+        <div class="mx-auto mb-5 inline-flex w-16 h-16 items-center justify-center rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- handshake -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <path d="M7.5 12l3.5-3.5a3 3 0 014.2 0L18 11.3M6 13.5l3 3a2 2 0 002.8 0l1.7-1.7M18 6h3v6a5 5 0 01-5 5h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 6H3v6a5 5 0 005 5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="text-4xl md:text-[44px] font-extrabold text-sky-500">
+          <span class="counter" data-target="50">0</span>+
+        </p>
+        <p class="mt-2 text-slate-600">Partenaires</p>
+      </article>
+
+      <!-- Destinations -->
+      <article class="rounded-[22px] bg-white border border-slate-200 shadow-[0_8px_40px_rgba(2,6,23,.06)] px-8 py-10 text-center">
+        <div class="mx-auto mb-5 inline-flex w-16 h-16 items-center justify-center rounded-2xl bg-sky-50 ring-1 ring-sky-100 text-sky-600">
+          <!-- trend up -->
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17l6-6 4 4 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="text-4xl md:text-[44px] font-extrabold text-sky-500">
+          <span class="counter" data-target="500">0</span>+
+        </p>
+        <p class="mt-2 text-slate-600">Destinations</p>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+  const counters = document.querySelectorAll('.counter');
+  let countersStarted = false;
+
+  function animateCounter(el, target) {
+    const d = 1500, start = performance.now(), from = 0;
+    function step(t) {
+      const p = Math.min((t - start) / d, 1);
+      const val = Math.floor(from + (target - from) * p);
+      el.textContent = val.toLocaleString('fr-FR');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    if (countersStarted) return;
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        countersStarted = true;
+        counters.forEach(el => animateCounter(el, +el.dataset.target));
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.25 });
+
+  counters.forEach(el => obs.observe(el));
+</script>
+
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="scroll-mt-24 py-20 bg-slate-50">
+  <div class="container mx-auto px-4">
+    <!-- Pill -->
+    <div class="flex justify-center">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-100 text-sky-700 ring-1 ring-sky-200 text-sm font-semibold">
+        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+        Galerie
+      </span>
+    </div>
+
+    <!-- Heading -->
+    <h2 class="mt-4 text-center text-4xl md:text-5xl font-extrabold text-slate-900">
+      Découvrez des destinations incroyables
+    </h2>
+    <p class="mt-3 text-center text-slate-600">
+      Explorez notre collection de destinations de rêve à travers le monde
+    </p>
+
+    <!-- Grid -->
+    <div id="aiGallery" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Cartes images injectées en JS -->
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 bg-black/90 hidden z-50 items-center justify-center p-4">
+    <button id="lightboxClose" class="absolute top-4 right-4 p-2 rounded bg-white/10 hover:bg-white/20 text-white" aria-label="Fermer">✕</button>
+    <img id="lightboxImg" src="" alt="Agrandissement" class="max-h-[85vh] max-w-[90vw] rounded-2xl shadow-2xl" />
+  </div>
+</section>
+<script>
+  // --- Lieux populaires (Unsplash placeholders) ---
+  const popularPhotos = [
+    {src:"https://oedb.org/wp-content/uploads/new-york.jpg", alt:"Statue de la Liberté — New York, USA"},
+    {src:"https://www.esl.de/sites/default/files/city/esl-Paris-language-stay-hero.jpg", alt:"Tour Eiffel — Paris, France"},
+    {src:"https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1600&auto=format&fit=crop", alt:"Colisée — Rome, Italie"},
+    {src:"https://images.unsplash.com/photo-1503342217505-b0a15cf70489?q=80&w=1600&auto=format&fit=crop", alt:"Taj Mahal — Agra, Inde"},
+    {src:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1600&auto=format&fit=crop", alt:"Times Square — New York, USA"},
+    {src:"https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=80&w=1600&auto=format&fit=crop", alt:"Big Ben & Westminster — Londres, Royaume-Uni"},
+    {src:"https://images.unsplash.com/photo-1508614983163-83ba33a1ea09?q=80&w=1600&auto=format&fit=crop", alt:"Burj Khalifa — Dubaï, Émirats arabes unis"},
+    {src:"https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1600&auto=format&fit=crop", alt:"Grand Canyon — Arizona, USA"},
+    {src:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600&auto=format&fit=crop", alt:"Pyramides de Gizeh — Égypte"},
+    {src:"https://images.unsplash.com/photo-1470214203634-8393f2a18dd0?q=80&w=1600&auto=format&fit=crop", alt:"Santorin — Grèce"},
+    {src:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1600&auto=format&fit=crop", alt:"Opéra de Sydney — Australie"},
+    {src:"https://images.unsplash.com/photo-1549693578-d683be217e58?q=80&w=1600&auto=format&fit=crop", alt:"Mont Fuji — Japon"}
+  ];
+
+  // Construit la grille (réutilise #aiGallery existant)
+  const grid = document.getElementById('aiGallery');
+  grid.innerHTML = "";
+  const frag = document.createDocumentFragment();
+
+  popularPhotos.forEach(p => {
+    const card = document.createElement('button');
+    card.className = "group relative rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(2,6,23,.10)] focus:outline-none";
+    card.innerHTML = `
+      <img src="${p.src}" alt="${p.alt}" class="w-full h-64 object-cover transition group-hover:scale-[1.03]">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+      <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/85 text-sky-700 ring-1 ring-sky-100">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> Populaire
+      </span>
+    `;
+    card.addEventListener('click', () => openLightbox(p.src, p.alt));
+    frag.appendChild(card);
+  });
+  grid.appendChild(frag);
+
+  // Lightbox (garde celui que tu as déjà)
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbClose = document.getElementById('lightboxClose');
+  function openLightbox(src, alt) {
+    lbImg.src = src; lbImg.alt = alt;
+    lb.classList.remove('hidden'); lb.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lb.classList.add('hidden'); lb.classList.remove('flex');
+    document.body.style.overflow = '';
+    lbImg.src = ""; lbImg.alt = "";
+  }
+  lbClose?.addEventListener('click', closeLightbox);
+  lb?.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.classList.contains('hidden')) closeLightbox(); });
+</script>
+
+  <!-- ============ TOUR LIST ============ -->
+  <!-- ===================== CIRCUITS ===================== -->
+<section id="tours" class="scroll-mt-24 py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Heading -->
+    <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+      <div class="inline-block px-4 py-2 bg-sky-100 text-sky-700 rounded-full ring-1 ring-sky-200">
+        <span class="text-sm font-semibold">Nos Circuits</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900">
+        Explorez nos destinations
+      </h2>
+    </div>
+
+    <!-- Filters -->
+    <div class="max-w-4xl mx-auto mb-12 space-y-4">
+      <div class="relative">
+        <!-- search icon -->
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <input id="tourSearch" type="text" placeholder="Rechercher une destination..."
+               class="pl-12 h-14 text-lg w-full rounded-2xl border border-slate-300 focus:ring-2 focus:ring-sky-400 focus:outline-none px-4" />
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <select id="tourCategory" class="h-12 w-full rounded-xl border border-slate-300 px-3 focus:ring-2 focus:ring-sky-400">
+          <option value="all">Toutes les catégories</option>
+          <option value="beach">Plage</option>
+          <option value="safari">Safari</option>
+          <option value="city">Ville</option>
+          <option value="mountain">Montagne</option>
+        </select>
+
+        <select id="tourPrice" class="h-12 w-full rounded-xl border border-slate-300 px-3 focus:ring-2 focus:ring-sky-400">
+          <option value="all">Tous les prix</option>
+          <option value="low">&lt; 300€</option>
+          <option value="medium">300€ - 800€</option>
+          <option value="high">&gt; 800€</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tours Grid -->
+    <div id="tourGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+    <!-- Empty state -->
+    <div id="tourEmpty" class="hidden text-center py-12">
+      <p class="text-lg text-slate-500">
+        Aucun circuit ne correspond à vos critères de recherche.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ===== Data ===== */
+  const tours = [
+    { id:1, title:"Paradis des Maldives", category:"beach", price:1200, duration:"7 jours", rating:4.9,
+      image:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80",
+      badge:"Populaire", location:"Maldives" },
+    { id:2, title:"Safari Tanzanie", category:"safari", price:2500, duration:"10 jours", rating:5.0,
+      image:"https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80",
+      badge:"Nouveau", location:"Tanzanie" },
+    { id:3, title:"Alpes Suisses", category:"mountain", price:800, duration:"5 jours", rating:4.8,
+      image:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80",
+      badge:"Populaire", location:"Suisse" },
+    { id:4, title:"Tokyo Moderne", category:"city", price:1500, duration:"6 jours", rating:4.7,
+      image:"https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80",
+      badge:null, location:"Japon" },
+    { id:5, title:"Côte Amalfitaine", category:"beach", price:950, duration:"5 jours", rating:4.9,
+      image:"https://images.unsplash.com/photo-1534113414509-0c1d44d7c1c0?auto=format&fit=crop&w=1200&q=80",
+      badge:"Nouveau", location:"Italie" },
+    { id:6, title:"Patagonie Argentine", category:"mountain", price:1800, duration:"8 jours", rating:5.0,
+      image:"https://images.unsplash.com/photo-1544973999-e9ed59d6d5c1?auto=format&fit=crop&w=1200&q=80",
+      badge:"Populaire", location:"Argentine" },
+  ];
+
+  /* ===== Elements ===== */
+  const elGrid = document.getElementById('tourGrid');
+  const elEmpty = document.getElementById('tourEmpty');
+  const elSearch = document.getElementById('tourSearch');
+  const elCategory = document.getElementById('tourCategory');
+  const elPrice = document.getElementById('tourPrice');
+
+  /* ===== Render ===== */
+  function starSVG() {
+    return `<svg class="w-4 h-4 fill-sky-500 text-sky-500" viewBox="0 0 24 24">
+      <path d="M12 17.3l-6.16 3.24 1.18-6.88-5-4.86 6.9-1 3.08-6.26 3.08 6.26 6.9 1-5 4.86 1.18 6.88z"/>
+    </svg>`;
+  }
+  function clockSVG() {
+    return `<svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>`;
+  }
+  function pinSVG() {
+    return `<svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none">
+      <path d="M12 22s7-5.09 7-12a7 7 0 1 0-14 0c0 6.91 7 12 7 12Z" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+    </svg>`;
+  }
+
+  function card(t) {
+    return `
+      <div class="group rounded-3xl overflow-hidden bg-white border border-slate-200 hover:border-sky-400/50 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+        <div class="relative h-64 overflow-hidden">
+          <img src="${t.image}" alt="${t.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          ${t.badge ? `<span class="absolute top-4 right-4 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 ring-1 ring-amber-200">${t.badge}</span>` : ``}
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 mb-1">${t.title}</h3>
+              <div class="flex items-center gap-1 text-slate-500 text-sm">
+                ${pinSVG()} <span>${t.location}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              ${starSVG()} <span class="font-semibold text-slate-700">${t.rating}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-sm text-slate-500">
+            <div class="flex items-center gap-1">
+              ${clockSVG()} <span>${t.duration}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+            <div>
+              <div class="text-2xl font-extrabold text-sky-600">${t.price}€</div>
+              <div class="text-xs text-slate-500 -mt-0.5">par personne</div>
+            </div>
+            <button class="px-4 py-2 rounded-xl bg-sky-500 text-white hover:bg-sky-600">Voir détails</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function applyFilters() {
+    const q = elSearch.value.trim().toLowerCase();
+    const cat = elCategory.value;
+    const price = elPrice.value;
+
+    const list = tours.filter(t => {
+      const matchesSearch = t.title.toLowerCase().includes(q) || t.location.toLowerCase().includes(q);
+      const matchesCategory = cat === 'all' || t.category === cat;
+      const matchesPrice = price === 'all'
+        ? true
+        : (price === 'low' && t.price < 300) ||
+          (price === 'medium' && t.price >= 300 && t.price <= 800) ||
+          (price === 'high' && t.price > 800);
+      return matchesSearch && matchesCategory && matchesPrice;
+    });
+
+    elGrid.innerHTML = list.map(card).join('');
+    elEmpty.classList.toggle('hidden', list.length !== 0);
+  }
+
+  // Init
+  ['input','change'].forEach(evt => {
+    elSearch.addEventListener(evt, applyFilters);
+    elCategory.addEventListener('change', applyFilters);
+    elPrice.addEventListener('change', applyFilters);
+  });
+  applyFilters();
+</script>
+
+
+  <!-- ============ SEARCH & IMPORTANCE ============ -->
+ 
+<section id="search" class="scroll-mt-24 py-20 bg-slate-50">
+  <div class="container mx-auto px-4">
+    <!-- Heading -->
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <div class="inline-block px-4 py-2 bg-sky-100 text-sky-700 rounded-full ring-1 ring-sky-200">
+        <span class="text-sm font-semibold">Recherche & Avantages</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900">
+        Trouvez votre voyage idéal
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <!-- Search Widget -->
+      <div class="space-y-6">
+        <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-xl">
+          <h3 class="text-2xl font-bold text-slate-900 mb-6">Recherche rapide</h3>
+
+          <form id="searchForm" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Destination</label>
+              <input id="destInput" type="text" placeholder="Où voulez-vous aller ?"
+                     class="w-full h-12 rounded-xl border border-slate-300 px-4 focus:outline-none focus:ring-2 focus:ring-sky-400">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Date</label>
+              <input id="dateInput" type="date"
+                     class="w-full h-12 rounded-xl border border-slate-300 px-4 focus:outline-none focus:ring-2 focus:ring-sky-400">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-900 mb-2">Budget</label>
+              <input id="budgetInput" type="number" placeholder="Budget en €"
+                     class="w-full h-12 rounded-xl border border-slate-300 px-4 focus:outline-none focus:ring-2 focus:ring-sky-400">
+            </div>
+
+            <button type="submit"
+                    class="w-full h-12 rounded-xl bg-sky-500 text-white font-semibold hover:bg-sky-600">
+              Rechercher
+            </button>
+          </form>
+
+          <!-- Résultat simulé -->
+          <div id="searchResult" class="hidden mt-6 p-4 rounded-2xl bg-sky-50 border border-sky-200">
+            <p id="resultText" class="text-sm text-sky-700 font-medium"></p>
+            <p class="text-xs text-slate-500 mt-2">Résultats affichés ici avec backend réel</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Importance Section -->
+      <div class="space-y-6">
+        <h3 class="text-2xl font-bold text-slate-900">
+          L'importance d'un système de gestion de voyages
+        </h3>
+        <p class="text-slate-600 leading-relaxed">
+          Un système de gestion de voyages moderne transforme votre façon de planifier et
+          d'exécuter vos déplacements, qu'ils soient professionnels ou personnels.
+        </p>
+
+        <div class="space-y-4">
+          <!-- Item -->
+          <div class="flex gap-4 items-start p-4 rounded-2xl bg-white/70 border border-slate-200 hover:border-sky-400/50 transition">
+            <div class="p-3 bg-sky-100 rounded-xl text-sky-600 ring-1 ring-sky-200">
+              <!-- TrendingDown -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M3 7l6 6 4-4 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 15v4h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-1">Réduction des coûts</h4>
+              <p class="text-sm text-slate-600">Économisez jusqu'à 30% grâce à la comparaison automatique et aux négociations avec partenaires.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start p-4 rounded-2xl bg-white/70 border border-slate-200 hover:border-sky-400/50 transition">
+            <div class="p-3 bg-sky-100 rounded-xl text-sky-600 ring-1 ring-sky-200">
+              <!-- Clock -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-1">Gain de temps considérable</h4>
+              <p class="text-sm text-slate-600">Automatisez les tâches répétitives et centralisez toutes vos informations en un seul endroit.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start p-4 rounded-2xl bg-white/70 border border-slate-200 hover:border-sky-400/50 transition">
+            <div class="p-3 bg-sky-100 rounded-xl text-sky-600 ring-1 ring-sky-200">
+              <!-- Zap -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-1">Centralisation complète</h4>
+              <p class="text-sm text-slate-600">Gérez réservations, documents, itinéraires et budgets depuis une plateforme unique.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start p-4 rounded-2xl bg-white/70 border border-slate-200 hover:border-sky-400/50 transition">
+            <div class="p-3 bg-sky-100 rounded-xl text-sky-600 ring-1 ring-sky-200">
+              <!-- Shield -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3Z" stroke="currentColor" stroke-width="2"/><path d="M9.5 12.5l2 2 3.5-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-1">Expérience client améliorée</h4>
+              <p class="text-sm text-slate-600">Support 24/7, recommandations personnalisées et assistance en temps réel.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-sky-100 to-cyan-100 border border-sky-200">
+          <!-- CheckCircle2 -->
+          <svg class="w-8 h-8 text-sky-600 mb-3" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8.5 12.5l2.5 2 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="text-slate-900 font-medium">
+            Rejoignez plus de 10 000 clients qui ont transformé leur façon de voyager avec SkyRoute.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastWrap" class="fixed top-5 right-5 z-50 space-y-3"></div>
+</section>
+
+<script>
+  // Mini système de toast (succès/erreur)
+  function showToast({ title = "", description = "", type = "info" }) {
+    const wrap = document.getElementById('toastWrap');
+    const base = document.createElement('div');
+    const color = type === "destructive" ? "bg-red-600" : "bg-sky-600";
+    base.className =
+      `text-white ${color} rounded-xl shadow-lg px-4 py-3 w-[280px] animate-[fadein_.2s_ease]`;
+    base.innerHTML = `
+      <p class="font-semibold">${title}</p>
+      ${description ? `<p class="text-white/90 text-sm mt-0.5">${description}</p>` : ""}
+    `;
+    wrap.appendChild(base);
+    setTimeout(() => {
+      base.style.opacity = "0";
+      base.style.transform = "translateY(-6px)";
+      base.style.transition = "all .2s ease";
+      setTimeout(() => base.remove(), 200);
+    }, 2500);
+  }
+
+  // Gestion du formulaire
+  const form = document.getElementById('searchForm');
+  const dest = document.getElementById('destInput');
+  const date = document.getElementById('dateInput');
+  const budget = document.getElementById('budgetInput');
+  const resultBox = document.getElementById('searchResult');
+  const resultText = document.getElementById('resultText');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!dest.value.trim() || !date.value || !budget.value.trim()) {
+      showToast({
+        title: "Champs manquants",
+        description: "Veuillez remplir tous les champs de recherche",
+        type: "destructive",
+      });
+      return;
+    }
+    showToast({
+      title: "Recherche lancée !",
+      description: "Nous recherchons les meilleures options pour vous...",
+    });
+    resultText.textContent =
+      `✨ Recherche simulée : ${dest.value} - ${date.value} - Budget: ${Number(budget.value).toLocaleString('fr-FR')}€`;
+    resultBox.classList.remove('hidden');
+  });
+
+  /* petite anim */
+  const style = document.createElement('style');
+  style.textContent = `@keyframes fadein { from {opacity:0; transform:translateY(6px)} to {opacity:1; transform:translateY(0)} }`;
+  document.head.appendChild(style);
+</script>
+
+
+  <!-- ============ CONTACT ============ -->
+  
+<section id="contact" class="scroll-mt-24 py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Heading -->
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <div class="inline-block px-4 py-2 bg-sky-100 text-sky-700 rounded-full ring-1 ring-sky-200">
+        <span class="text-sm font-semibold">Contactez-nous</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900">
+        Nous sommes là pour vous aider
+      </h2>
+      <p class="text-lg text-slate-600">
+        Une question ? Un projet ? N'hésitez pas à nous contacter
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <!-- Form -->
+      <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-xl">
+        <form id="contactForm" class="space-y-6" novalidate>
+          <div>
+            <label class="block text-sm font-medium text-slate-900 mb-2">Nom</label>
+            <input id="cName" type="text" placeholder="Votre nom"
+                   class="w-full h-12 rounded-xl border border-slate-300 px-4 focus:outline-none focus:ring-2 focus:ring-sky-400">
+            <p id="eName" class="hidden text-sm text-red-600 mt-1">Le nom est requis</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-900 mb-2">Email</label>
+            <input id="cEmail" type="email" placeholder="votre@email.com"
+                   class="w-full h-12 rounded-xl border border-slate-300 px-4 focus:outline-none focus:ring-2 focus:ring-sky-400">
+            <p id="eEmail" class="hidden text-sm text-red-600 mt-1">Email invalide</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-900 mb-2">Sujet</label>
+            <input id="cSubject" type="text" placeholder="Sujet de votre message"
+                   class="w-full h-12 rounded-xl border border-slate-300 px-4 focus:outline-none focus:ring-2 focus:ring-sky-400">
+            <p id="eSubject" class="hidden text-sm text-red-600 mt-1">Le sujet est requis</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-900 mb-2">Message</label>
+            <textarea id="cMessage" rows="5" placeholder="Votre message..."
+                      class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sky-400"></textarea>
+            <p id="eMessage" class="hidden text-sm text-red-600 mt-1">Le message est requis</p>
+          </div>
+
+          <button type="submit"
+                  class="w-full h-12 rounded-xl bg-sky-500 text-white font-semibold hover:bg-sky-600">
+            Envoyer le message
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-6">Informations de contact</h3>
+          <p class="text-slate-600 leading-relaxed mb-8">
+            Notre équipe est disponible du lundi au vendredi de 9h à 18h pour répondre à
+            toutes vos questions et vous accompagner dans vos projets de voyage.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Email -->
+          <div class="flex gap-4 items-start p-6 rounded-2xl bg-white/70 border border-slate-200 hover:border-sky-400/50 transition">
+            <div class="p-3 bg-sky-100 rounded-xl text-sky-600 ring-1 ring-sky-200">
+              <!-- Mail icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-1">Email</h4>
+              <a href="mailto:contact@skyroute.com" class="text-slate-600 hover:text-sky-600 transition">
+                contact@skyroute.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="flex gap-4 items-start p-6 rounded-2xl bg-white/70 border border-slate-200 hover:border-sky-400/50 transition">
+            <div class="p-3 bg-sky-100 rounded-xl text-sky-600 ring-1 ring-sky-200">
+              <!-- Phone icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                <path d="M22 16.92v2a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4 1.08h2a2 2 0 0 1 2 1.72c.12.9.32 1.77.59 2.6a2 2 0 0 1-.45 2.11L7 8a16 16 0 0 0 9 9l.49-.15a2 2 0 0 1 2.11.45c.83.27 1.7.47 2.6.59A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-1">Téléphone</h4>
+              <a href="tel:+33123456789" class="text-slate-600 hover:text-sky-600 transition">
+                +33 1 23 45 67 89
+              </a>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="flex gap-4 items-start p-6 rounded-2xl bg-white/70 border border-slate-200 hover:border-sky-400/50 transition">
+            <div class="p-3 bg-sky-100 rounded-xl text-sky-600 ring-1 ring-sky-200">
+              <!-- MapPin icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                <path d="M12 22s7-5.1 7-12a7 7 0 1 0-14 0c0 6.9 7 12 7 12Z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-slate-900 mb-1">Adresse</h4>
+              <p class="text-slate-600">123 Avenue des Voyages, 75001 Paris, France</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="contactToast" class="fixed top-5 right-5 z-50 space-y-3"></div>
+</section>
+
+<script>
+  // ------- Mini système de toast -------
+  function contactToast({ title = "", description = "", type = "info" }) {
+    const wrap = document.getElementById('contactToast');
+    const el = document.createElement('div');
+    const base = type === "destructive" ? "bg-red-600" : "bg-sky-600";
+    el.className = `text-white ${base} rounded-xl shadow-lg px-4 py-3 w-[300px] animate-[fadein_.2s_ease]`;
+    el.innerHTML = `
+      <p class="font-semibold">${title}</p>
+      ${description ? `<p class="text-white/90 text-sm mt-0.5">${description}</p>` : ""}
+    `;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0"; el.style.transform = "translateY(-6px)";
+      el.style.transition = "all .2s ease"; setTimeout(() => el.remove(), 200);
+       }, 2600);
+  }
+  (function addKeyframes(){
+    const s = document.createElement('style');
+    s.textContent = `@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}`;
+    document.head.appendChild(s);
+  })();
+
+  // ------- Validation helpers -------
+  const emailRegex = /\S+@\S+\.\S+/;
+
+  function setError(inputEl, errorEl, hasError, msg="") {
+    if (hasError) {
+      inputEl.classList.remove('border-slate-300');
+      inputEl.classList.add('border-red-500');
+      errorEl.textContent = msg;
+      errorEl.classList.remove('hidden');
+    } else {
+      inputEl.classList.add('border-slate-300');
+      inputEl.classList.remove('border-red-500');
+      errorEl.classList.add('hidden');
+    }
+  }
+
+  // ------- Form logic -------
+  const form = document.getElementById('contactForm');
+  const cName = document.getElementById('cName');
+  const cEmail = document.getElementById('cEmail');
+  const cSubject = document.getElementById('cSubject');
+  const cMessage = document.getElementById('cMessage');
+  const eName = document.getElementById('eName');
+  const eEmail = document.getElementById('eEmail');
+  const eSubject = document.getElementById('eSubject');
+  const eMessage = document.getElementById('eMessage');
+
+  function validateForm() {
+    let ok = true;
+    setError(cName, eName, !cName.value.trim(), "Le nom est requis"); ok = ok && !!cName.value.trim();
+    const badEmail = !cEmail.value.trim() || !emailRegex.test(cEmail.value);
+    setError(cEmail, eEmail, badEmail, !cEmail.value.trim() ? "L'email est requis" : "Email invalide"); ok = ok && !badEmail;
+    setError(cSubject, eSubject, !cSubject.value.trim(), "Le sujet est requis"); ok = ok && !!cSubject.value.trim();
+    setError(cMessage, eMessage, !cMessage.value.trim(), "Le message est requis"); ok = ok && !!cMessage.value.trim();
+    return ok;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateForm()) {
+      contactToast({
+        title: "Erreur de validation",
+        description: "Veuillez corriger les erreurs dans le formulaire",
+        type: "destructive"
+      });
+      return;
+    }
+    // Simulation d'envoi
+    contactToast({
+      title: "Message envoyé !",
+      description: "Nous vous répondrons dans les plus brefs délais."
+    });
+    form.reset();
+    // Réinitialiser styles/erreurs
+    [cName,cEmail,cSubject,cMessage].forEach(el=>{
+      el.classList.remove('border-red-500'); el.classList.add('border-slate-300');
+    });
+    [eName,eEmail,eSubject,eMessage].forEach(el=>el.classList.add('hidden'));
+  });
+
+  // Validation live (optionnel)
+  [cName,cEmail,cSubject,cMessage].forEach(el=>{
+    el.addEventListener('input', () => { if (!el.value && el !== cEmail) return; validateForm(); });
+  });
+</script>
+
+  <!-- ============ AUTH MODALS ============ -->
+ <!-- ============ AUTH MODALS ============ -->
+<div id="modalOverlay" class="fixed inset-0 bg-black/50 z-[60] hidden"></div>
+
+<!-- Sign Up -->
+<div id="signUpModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+    <div class="flex items-center justify-between">
+      <h3 class="font-semibold text-lg">Créer un compte</h3>
+      <button class="modalClose p-2 rounded-lg border border-slate-200" aria-label="Fermer">✕</button>
+    </div>
+
+    <form id="signUpForm" class="mt-4 space-y-4" novalidate>
+      <div>
+        <label class="block text-sm font-medium text-slate-900 mb-1">Nom complet</label>
+        <input id="suName" required type="text" placeholder="Votre nom"
+               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400">
+        <p id="suNameErr" class="hidden text-sm text-red-600 mt-1"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-900 mb-1">Email</label>
+        <input id="suEmail" required type="email" placeholder="vous@exemple.com"
+               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400">
+        <p id="suEmailErr" class="hidden text-sm text-red-600 mt-1"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-900 mb-1">Mot de passe</label>
+        <div class="relative">
+          <input id="suPass" required type="password" placeholder="••••••••"
+                 class="w-full pr-10 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400">
+          <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500"
+                  data-toggle-pass="#suPass" aria-label="Afficher / masquer">👁</button>
+        </div>
+        <div class="mt-2">
+          <div class="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+            <div id="suStrengthBar" class="h-full w-0 bg-red-500 transition-all"></div>
+          </div>
+          <p id="suStrengthTxt" class="text-xs text-slate-500 mt-1">Robustesse : —</p>
+        </div>
+        <p id="suPassErr" class="hidden text-sm text-red-600 mt-1"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-900 mb-1">Confirmer le mot de passe</label>
+        <div class="relative">
+          <input id="suPass2" required type="password" placeholder="••••••••"
+                 class="w-full pr-10 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400">
+          <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500"
+                  data-toggle-pass="#suPass2" aria-label="Afficher / masquer">👁</button>
+        </div>
+        <p id="suPass2Err" class="hidden text-sm text-red-600 mt-1"></p>
+      </div>
+
+      <button class="w-full h-11 rounded-xl bg-sky-500 text-white font-semibold hover:bg-sky-600 disabled:opacity-60 disabled:cursor-not-allowed"
+              id="suSubmit">Créer mon compte</button>
+
+      <p class="text-sm text-slate-600 text-center">
+        Déjà inscrit ? <button type="button" class="text-sky-600 font-medium hover:underline" id="goLogin">Se connecter</button>
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- Login -->
+<div id="loginModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+    <div class="flex items-center justify-between">
+      <h3 class="font-semibold text-lg">Se connecter</h3>
+      <button class="modalClose p-2 rounded-lg border border-slate-200" aria-label="Fermer">✕</button>
+    </div>
+
+    <form id="loginForm" class="mt-4 space-y-4" novalidate method="post" action="">
+      <?php if (!empty($login_error)): ?>
+        <div class="text-sm text-red-600 font-medium"><?php echo htmlspecialchars($login_error); ?></div>
+      <?php endif; ?>
+      <div>
+        <label class="block text-sm font-medium text-slate-900 mb-1">Email</label>
+        <input id="liEmail" name="liEmail" required type="email" placeholder="vous@exemple.com"
+               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400">
+        <p id="liEmailErr" class="hidden text-sm text-red-600 mt-1"></p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-900 mb-1">Mot de passe</label>
+        <div class="relative">
+          <input id="liPass" name="liPass" required type="password" placeholder="••••••••"
+                 class="w-full pr-10 px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400">
+          <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500"
+                  data-toggle-pass="#liPass" aria-label="Afficher / masquer">👁</button>
+        </div>
+        <p id="liPassErr" class="hidden text-sm text-red-600 mt-1"></p>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+          <input id="liRemember" type="checkbox" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+          Se souvenir de moi
+        </label>
+        <button type="button" id="openForgot" class="text-sm text-sky-600 hover:underline">Mot de passe oublié ?</button>
+      </div>
+
+      <button class="w-full h-11 rounded-xl bg-sky-500 text-white font-semibold hover:bg-sky-600" id="liSubmit">
+        Connexion
+      </button>
+
+      <p class="text-sm text-slate-600 text-center">
+        Nouveau sur SkyRoute ? <button type="button" class="text-sky-600 font-medium hover:underline" id="goSignup">Créer un compte</button>
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- Forgot password (simulation) -->
+<div id="forgotModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+    <div class="flex items-center justify-between">
+      <h3 class="font-semibold text-lg">Réinitialiser le mot de passe</h3>
+      <button class="modalClose p-2 rounded-lg border border-slate-200" aria-label="Fermer">✕</button>
+    </div>
+
+    <form id="forgotForm" class="mt-4 space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-900 mb-1">Email</label>
+        <input id="fpEmail" type="email" placeholder="vous@exemple.com"
+               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sky-400">
+        <p id="fpEmailErr" class="hidden text-sm text-red-600 mt-1"></p>
+      </div>
+      <button class="w-full h-11 rounded-xl bg-sky-500 text-white font-semibold hover:bg-sky-600">
+        Envoyer le lien
+      </button>
+      <p class="text-xs text-slate-500 text-center">Simulation : un email de réinitialisation serait envoyé.</p>
+    </form>
+  </div>
+</div>
+<script>
+/* ========= Auth: helpers ========= */
+const emailRx = /\S+@\S+\.\S+/;
+const qs = (s, c=document)=>c.querySelector(s);
+const qsa = (s, c=document)=>Array.from(c.querySelectorAll(s));
+
+const modalOverlay = qs('#modalOverlay');
+const signUpModal  = qs('#signUpModal');
+const loginModal   = qs('#loginModal');
+const forgotModal  = qs('#forgotModal');
+
+function openModal(modal){
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  modalOverlay.classList.remove('hidden');
+  document.body.classList.add('no-scroll');
+}
+function closeModals(){
+  [signUpModal, loginModal, forgotModal].forEach(m=>{ m.classList.add('hidden'); m.classList.remove('flex'); });
+  modalOverlay.classList.add('hidden');
+  document.body.classList.remove('no-scroll');
+}
+qsa('.modalClose').forEach(b=>b.addEventListener('click', closeModals));
+modalOverlay.addEventListener('click', closeModals);
+
+/* Ouvre depuis header/drawer (ids déjà présents dans ta page) */
+qs('#openSignUp')?.addEventListener('click', ()=>openModal(signUpModal));
+qs('#openSignUp2')?.addEventListener('click', ()=>openModal(signUpModal));
+qs('#openLogin')?.addEventListener('click', ()=>openModal(loginModal));
+qs('#openLogin2')?.addEventListener('click', ()=>openModal(loginModal));
+
+/* ========= Toggle password visibility ========= */
+qsa('[data-toggle-pass]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const input = qs(btn.dataset.togglePass);
+    if(!input) return;
+    input.type = input.type === 'password' ? 'text' : 'password';
+  });
+});
+
+/* ========= Password strength ========= */
+function strength(pw){
+  let s=0;
+  if(pw.length>=8) s++;
+  if(/[A-Z]/.test(pw)) s++;
+  if(/[a-z]/.test(pw)) s++;
+  if(/[0-9]/.test(pw)) s++;
+  if(/[^A-Za-z0-9]/.test(pw)) s++;
+  return Math.min(s,4); // 0..4
+}
+function renderStrength(level, bar, txt){
+  const widths = ['0%','25%','50%','75%','100%'];
+  const colors = ['bg-red-500','bg-orange-500','bg-amber-500','bg-lime-500','bg-green-600'];
+  bar.className = `h-full w-[${widths[level]}] ${colors[level]} transition-all`;
+  const labels = ['—','Faible','Moyen','Bon','Fort'];
+  txt.textContent = `Robustesse : ${labels[level]}`;
+}
+
+/* ========= WebCrypto SHA-256 (simulation stockage) ========= */
+async function sha256(str){
+  const enc = new TextEncoder().encode(str);
+  const h = await crypto.subtle.digest('SHA-256', enc);
+  return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function readUsers(){
+  try { return JSON.parse(localStorage.getItem('sr_users') || '[]'); }
+  catch { return []; }
+}
+function writeUsers(arr){
+  localStorage.setItem('sr_users', JSON.stringify(arr));
+}
+function setSession(email, remember){
+  const key='sr_session';
+  const store = remember ? localStorage : sessionStorage;
+  store.setItem(key, JSON.stringify({ email, ts: Date.now() }));
+}
+
+/* ========= Sign Up flow ========= */
+const su = {
+  form: qs('#signUpForm'),
+  name: qs('#suName'),
+  email: qs('#suEmail'),
+  pass: qs('#suPass'),
+  pass2: qs('#suPass2'),
+  eName: qs('#suNameErr'),
+  eEmail: qs('#suEmailErr'),
+  ePass: qs('#suPassErr'),
+  ePass2: qs('#suPass2Err'),
+  bar: qs('#suStrengthBar'),
+  txt: qs('#suStrengthTxt'),
+  btn: qs('#suSubmit'),
+};
+su.pass.addEventListener('input', ()=>{
+  renderStrength(strength(su.pass.value), su.bar, su.txt);
+});
+
+function setErr(input, el, msg=''){
+  if(msg){
+    input.classList.remove('border-slate-300');
+    input.classList.add('border-red-500');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }else{
+    input.classList.add('border-slate-300');
+    input.classList.remove('border-red-500');
+    el.classList.add('hidden');
+  }
+}
+
+su.form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  let ok=true;
+
+  setErr(su.name, su.eName, su.name.value.trim()? '' : 'Le nom est requis'); ok = ok && !!su.name.value.trim();
+  setErr(su.email, su.eEmail, emailRx.test(su.email.value)? '' : 'Email invalide'); ok = ok && emailRx.test(su.email.value);
+  const lvl = strength(su.pass.value);
+  setErr(su.pass, su.ePass, lvl>=2 ? '' : 'Mot de passe trop faible (8+ caractères, majuscule, chiffre...)'); ok = ok && lvl>=2;
+  setErr(su.pass2, su.ePass2, su.pass2.value===su.pass.value ? '' : 'Les mots de passe ne correspondent pas'); ok = ok && (su.pass2.value===su.pass.value);
+  if(!ok) return;
+
+  const users = readUsers();
+  if(users.some(u=>u.email.toLowerCase()===su.email.value.toLowerCase())){
+    setErr(su.email, su.eEmail, 'Un compte existe déjà avec cet email');
+    return;
+  }
+  const hash = await sha256(su.pass.value);
+  users.push({ name: su.name.value.trim(), email: su.email.value.trim(), pass: hash, createdAt: Date.now() });
+  writeUsers(users);
+
+  if(typeof showToast==='function'){
+    showToast('Compte créé avec succès.');
+  }
+  su.form.reset();
+  renderStrength(0, su.bar, su.txt);
+  closeModals();
+  // Ouvre la connexion directement
+  openModal(loginModal);
+  qs('#liEmail').value = su.email.value.trim();
+});
+
+/* ========= Login flow ========= */
+const li = {
+  form: qs('#loginForm'),
+  email: qs('#liEmail'),
+  pass: qs('#liPass'),
+  remember: qs('#liRemember'),
+  eEmail: qs('#liEmailErr'),
+  ePass: qs('#liPassErr'),
+};
+
+li.form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  let ok=true;
+  setErr(li.email, li.eEmail, emailRx.test(li.email.value)? '' : 'Email invalide'); 
+  ok = ok && emailRx.test(li.email.value);
+  setErr(li.pass, li.ePass, li.pass.value? '' : 'Mot de passe requis'); 
+  ok = ok && !!li.pass.value;
+  if(!ok) return;
+
+  const users = readUsers();
+  const user = users.find(u=>u.email.toLowerCase()===li.email.value.toLowerCase());
+  const hash = await sha256(li.pass.value);
+  
+  if(!user || user.pass!==hash){
+    setErr(li.pass, li.ePass, 'Identifiants incorrects');
+    return;
+  }
+
+  // Sauvegarder les données utilisateur pour le dashboard
+  const userData = {
+    name: user.name,
+    email: user.email,
+    avatar: 'https://i.pravatar.cc/80?img=13'
+  };
+  localStorage.setItem('te_user', JSON.stringify(userData));
+  setSession(user.email, li.remember.checked);
+
+  if(typeof showToast==='function'){ 
+    showToast({ 
+      title: 'Connexion réussie. Redirection...',
+      type: 'info'
+    });
+  }
+  closeModals();
+
+  // Rediriger vers le dashboard après un court délai
+  setTimeout(() => {
+    window.location.href = 'dashboard.html';
+  }, 1000);
+});
+
+/* ========= Forgot password (simulation) ========= */
+qs('#openForgot')?.addEventListener('click', ()=>{
+  closeModals(); openModal(forgotModal);
+});
+qs('#forgotForm')?.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const email = qs('#fpEmail');
+  const err = qs('#fpEmailErr');
+  if(!email.value || !emailRx.test(email.value)){
+    setErr(email, err, 'Email invalide');
+    return;
+  }
+  setErr(email, err, '');
+  if(typeof showToast==='function'){ showToast('Lien de réinitialisation envoyé (simulation).'); }
+  closeModals();
+});
+
+/* ========= Switch entre modals ========= */
+qs('#goLogin')?.addEventListener('click', ()=>{ closeModals(); openModal(loginModal); });
+qs('#goSignup')?.addEventListener('click', ()=>{ closeModals(); openModal(signUpModal); });
+
+/* ========= (Optionnel) Auto-remplissage si session existante ========= */
+(function autoSigninBanner(){
+  try{
+    const sess = JSON.parse(localStorage.getItem('sr_session') || sessionStorage.getItem('sr_session') || 'null');
+    if(sess && typeof showToast==='function'){
+      showToast(`Bienvenue de retour, ${sess.email}`);
+    }
+  }catch{}
+})();
+</script>
+
+</body>
+</html>
